@@ -188,7 +188,7 @@ app.addEventListener("click", (e) => {
 });
 
 app.addEventListener("change", (e) => {
-  if (e.target.id === "only-favorites") { state.onlyFavorites = e.target.value; render(); }
+  if (e.target.id === "only-favorites") { state.onlyFavorites = e.target.checked; render(); }
   if (e.target.id === "status-filter") { state.statusFilter = e.target.value; state.page = 1; load(); }
 });
 

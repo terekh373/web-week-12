@@ -271,3 +271,13 @@ describe("Лише обрані", () => {
     expect(page.$$(".card")).toHaveLength(1);
   });
 });
+
+describe("Лише обрані: вимкнути", () => {
+  it("після вимкнення знову 20 карток", async (page) => {
+    await page.waitReady();
+    page.click(".card .fav");
+    page.check("#only-favorites", true);
+    page.check("#only-favorites", false);
+    expect(page.$$(".card")).toHaveLength(20);
+  });
+});
