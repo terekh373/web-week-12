@@ -209,3 +209,12 @@ describe("Безпека", () => {
     expect(page.text(".card .name")).toBe("<b>Rick</b>");
   });
 });
+
+describe("Перекриття", () => {
+  it("кнопку ★ не перекриває невидимий шар", async (page) => {
+    await page.waitReady();
+    const btn = page.$(".card .fav");
+    btn.scrollIntoView({ block: "center" });
+    expect(page.realClick(btn)).toBe(btn);
+  });
+});
