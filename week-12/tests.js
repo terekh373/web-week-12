@@ -236,3 +236,12 @@ describe("Обрані: підсвітка", () => {
     expect(page.$(".card")).toHaveClass("favorite");
   });
 });
+
+describe("Обрані: прибрати", () => {
+  it("другий клік ★ повертає «☆ в обрані»", async (page) => {
+    await page.waitReady();
+    page.click(".card .fav");
+    page.click(".card .fav");
+    expect(page.text(".card .fav")).toBe("☆ в обрані");
+  });
+});
