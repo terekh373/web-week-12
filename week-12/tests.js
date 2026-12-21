@@ -190,3 +190,10 @@ describe("Випадковий", () => {
     expect(page.$$(".card")).toHaveLength(1);
   });
 });
+
+describe("Картинки", () => {
+  it("картинки не сплющені до нульової висоти", async (page) => {
+    await page.waitReady();
+    expect(page.win.getComputedStyle(page.$(".card img")).maxHeight).not.toBe("0px");
+  });
+});
