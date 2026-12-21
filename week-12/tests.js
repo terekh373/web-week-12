@@ -106,3 +106,16 @@ describe("Індикатор", () => {
     expect(page.$(".loading")).toExist();
   });
 });
+
+describe("Запити", () => {
+  it("один пошук — рівно один запит", async (page) => {
+    await page.waitReady();
+    page.click(page.$(".card"));
+    page.click(page.$(".card"));
+    const before = page.requests.length;
+    page.type("#search", "rick");
+    page.submit("#search-form");
+    await page.wait(500);
+    expect(page.requests.length - before).toBe(1);
+  });
+});

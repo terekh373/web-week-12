@@ -39,7 +39,6 @@ function visibleCharacters() {
 }
 
 function render() {
-  app.addEventListener("submit", (e) => onSubmit(e));
   app.replaceChildren();
 
   const searchForm = el("form", { id: "search-form" },
@@ -192,6 +191,8 @@ app.addEventListener("change", (e) => {
     });
   }
 });
+
+app.addEventListener("submit", onSubmit);
 
 render();
 load();
