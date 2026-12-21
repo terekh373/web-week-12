@@ -151,3 +151,10 @@ describe("Гонка", () => {
     expect(page.text(".card .name")).toBe("Morty");
   });
 });
+
+describe("Номер сторінки", () => {
+  it("на старті «сторінка 1 з 42»", async (page) => {
+    await page.waitReady();
+    expect(page.text("#page-info")).toBe("сторінка 1 з 42");
+  });
+});
