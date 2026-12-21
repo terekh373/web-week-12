@@ -300,3 +300,15 @@ describe("Нотатки: кому", () => {
     expect(page.text(`.card[data-id="${id}"] .note`)).toBe("тест");
   });
 });
+
+describe("Нотатки: збереження", () => {
+  it("зберігаються в localStorage під ключем notes", async (page) => {
+    await page.waitReady();
+    const card = page.$(".card");
+    const id = card.dataset.id;
+    page.click(card);
+    page.type("#note-form [name=note]", "привіт");
+    page.submit("#note-form");
+    expect(JSON.parse(page.storage.get("notes") || "{}")[id]).toBe("привіт");
+  });
+});
