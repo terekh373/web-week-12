@@ -245,3 +245,11 @@ describe("Обрані: прибрати", () => {
     expect(page.text(".card .fav")).toBe("☆ в обрані");
   });
 });
+
+describe("Обрані: лічильник", () => {
+  it("після ★ показує «обраних: 1»", async (page) => {
+    await page.waitReady();
+    page.click(".card .fav");
+    expect(page.text("#fav-count")).toBe("обраних: 1");
+  });
+});
