@@ -96,3 +96,14 @@ describe("Старт", () => {
     expect(page.$(".empty")).not.toExist();
   });
 });
+
+describe("Індикатор", () => {
+  it("поки йде пошук, видно «Завантаження…»", async (page) => {
+    await page.waitReady();
+    page.mock("/api/character", { delay: 1000, body: { info: { next: null, prev: null, pages: 1 }, results: [] } });
+    page.type("#search", "rick");
+    page.submit("#search-form");
+    await page.wait(150);
+    expect(page.$(".loading")).toExist();
+  });
+});

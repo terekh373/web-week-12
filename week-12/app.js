@@ -102,6 +102,8 @@ function render() {
 
 async function load() {
   const requestId = ++currentRequest;
+  state.status = "loading";
+  render();
   try {
     const params = new URLSearchParams({ page: state.page });
     if (state.query) params.set("nmae", state.query);
