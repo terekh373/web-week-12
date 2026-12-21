@@ -107,6 +107,8 @@ async function load() {
     const params = new URLSearchParams({ page: state.page });
     if (state.query) params.set("name", state.query);
     const response = await fetch(API + "?" + params);
+    if (requestId !== currentRequest) return;
+    if (requestId !== currentRequest) return;
     if (response.status === 404) {
       state.characters = [];
       state.info = { next: null, prev: null, pages: 0 };
@@ -116,11 +118,14 @@ async function load() {
     }
     if (!response.ok) throw new Error("HTTP " + response.status);
     const data = await response.json();
+    if (requestId !== currentRequest) return;
+    if (requestId !== currentRequest) return;
     state.characters = data.results;
     state.info = data.info;
     state.status = "ready";
     render();
   } catch (e) {
+    if (requestId !== currentRequest) return;
     state.status = "error";
     state.error = e.message;
     render();

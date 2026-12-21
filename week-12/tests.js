@@ -139,3 +139,15 @@ describe("Пагінація: порядок", () => {
     expect(page.requests[before]?.url).toMatch(/[?&]page=2(&|$)/);
   });
 });
+
+describe("Гонка", () => {
+  it("повільна перша відповідь не перекриває швидку другу", async (page) => {
+    await page.waitReady();
+    page.mock(/name=rick/, { delay: 800, body: { info: { next: null, prev: null, pages: 1 }, results: [{ id: 1, name: "Rick", status: "Alive", species: "Human", image: "" }] } });
+    page.mock(/name=morty/, { delay: 50, body: { info: { next: null, prev: null, pages: 1 }, results: [{ id: 2, name: "Morty", status: "Alive", species: "Human", image: "" }] } });
+    page.type("#search", "rick"); page.submit("#search-form");
+    page.type("#search", "morty"); page.submit("#search-form");
+    await page.wait(1200);
+    expect(page.text(".card .name")).toBe("Morty");
+  });
+});
