@@ -108,6 +108,13 @@ async function load() {
     const params = new URLSearchParams({ page: state.page });
     if (state.query) params.set("name", state.query);
     const response = await fetch(API + "?" + params);
+    if (response.status === 404) {
+      state.characters = [];
+      state.info = { next: null, prev: null, pages: 0 };
+      state.status = "empty";
+      render();
+      return;
+    }
     if (!response.ok) throw new Error("HTTP " + response.status);
     const data = await response.json();
     state.characters = data.results;
