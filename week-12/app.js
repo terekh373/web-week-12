@@ -117,6 +117,7 @@ async function load() {
   } catch (e) {
     state.status = "error";
     state.error = e.message;
+    render();
   }
 }
 
