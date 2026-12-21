@@ -170,3 +170,13 @@ describe("Пошук і сторінки", () => {
     expect(page.requests[before]?.url).toMatch(/[?&]page=1(&|$)/);
   });
 });
+
+describe("Фільтр статусу", () => {
+  it("«Мертві» питає API і показує 20 лише мертвих", async (page) => {
+    await page.waitReady();
+    page.select("#status-filter", "dead");
+    await page.waitFor(() => page.requests.some((r) => r.url.includes("status=dead") && r.status === 200));
+    await page.waitFor(() => page.$$(".card").length === 20);
+    expect(page.$$(".card .meta").every((m) => m.textContent.startsWith("Dead"))).toBe(true);
+  });
+});

@@ -106,6 +106,7 @@ async function load() {
   try {
     const params = new URLSearchParams({ page: state.page });
     if (state.query) params.set("name", state.query);
+    if (state.statusFilter) params.set("status", state.statusFilter);
     const response = await fetch(API + "?" + params);
     if (requestId !== currentRequest) return;
     if (requestId !== currentRequest) return;
@@ -189,13 +190,7 @@ app.addEventListener("click", (e) => {
 
 app.addEventListener("change", (e) => {
   if (e.target.id === "only-favorites") { state.onlyFavorites = e.target.value; render(); }
-  if (e.target.id === "status-filter") {
-    state.statusFilter = e.target.value;
-    app.querySelectorAll(".card").forEach((li) => {
-      const status = li.querySelector(".meta").textContent.split(" · ")[0].toLowerCase();
-      li.style.display = !state.statusFilter || status === state.statusFilter ? "" : "none";
-    });
-  }
+  if (e.target.id === "status-filter") { state.statusFilter = e.target.value; state.page = 1; load(); }
 });
 
 app.addEventListener("submit", onSubmit);
