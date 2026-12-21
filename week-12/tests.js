@@ -253,3 +253,12 @@ describe("Обрані: лічильник", () => {
     expect(page.text("#fav-count")).toBe("обраних: 1");
   });
 });
+
+describe("Обрані: збереження", () => {
+  it("зберігаються в localStorage під ключем favorites", async (page) => {
+    await page.waitReady();
+    const id = Number(page.$(".card").dataset.id);
+    page.click(".card .fav");
+    expect(JSON.parse(page.storage.get("favorites") || "[]")).toEqual([id]);
+  });
+});
