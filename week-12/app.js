@@ -83,10 +83,10 @@ function render() {
   }
   app.append(ul);
 
-  searchForm.append(el("div", { className: "pager" },
-    el("button", { id: "prev", textContent: "← Назад", disabled: state.page < 1 }),
+  app.append(el("div", { className: "pager" },
+    el("button", { id: "prev", type: "button", textContent: "← Назад", disabled: state.page < 1 }),
     el("span", { id: "page-info", textContent: "сторінка " + (state.page + 1) + (state.info.pages ? " з " + state.info.pages : "") }),
-    el("button", { id: "next", textContent: "Далі →", disabled: !state.info.next }),
+    el("button", { id: "next", type: "button", textContent: "Далі →", disabled: !state.info.next }),
   ));
 
   const selected = state.characters.find((c) => c.id === state.selectedId);

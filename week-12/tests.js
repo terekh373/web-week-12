@@ -119,3 +119,14 @@ describe("Запити", () => {
     expect(page.requests.length - before).toBe(1);
   });
 });
+
+describe("Пейджер", () => {
+  it("«Далі» шле рівно один запит і не сидить у формі пошуку", async (page) => {
+    await page.waitReady();
+    expect(page.$("#search-form #next")).not.toExist();
+    const before = page.requests.length;
+    page.click("#next");
+    await page.wait(500);
+    expect(page.requests.length - before).toBe(1);
+  });
+});
