@@ -228,3 +228,11 @@ describe("Вибір картки", () => {
     expect(page.$$(".card")[1]).toHaveClass("selected");
   });
 });
+
+describe("Обрані: підсвітка", () => {
+  it("★ додає картці клас favorite", async (page) => {
+    await page.waitReady();
+    page.click(".card .fav");
+    expect(page.$(".card")).toHaveClass("favorite");
+  });
+});
