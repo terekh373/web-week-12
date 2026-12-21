@@ -180,3 +180,13 @@ describe("Фільтр статусу", () => {
     expect(page.$$(".card .meta").every((m) => m.textContent.startsWith("Dead"))).toBe(true);
   });
 });
+
+describe("Випадковий", () => {
+  it("показує одного персонажа без помилки", async (page) => {
+    await page.waitReady();
+    page.click("#random");
+    await page.waitFor(() => page.$$(".card").length === 1 || page.$(".error"));
+    expect(page.$(".error")).not.toExist();
+    expect(page.$$(".card")).toHaveLength(1);
+  });
+});
