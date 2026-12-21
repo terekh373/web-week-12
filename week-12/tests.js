@@ -218,3 +218,13 @@ describe("Перекриття", () => {
     expect(page.realClick(btn)).toBe(btn);
   });
 });
+
+describe("Вибір картки", () => {
+  it("клік по картинці чи імені виділяє картку", async (page) => {
+    await page.waitReady();
+    page.click(".card img");
+    expect(page.$(".card")).toHaveClass("selected");
+    page.click(page.$$(".card")[1].querySelector(".name"));
+    expect(page.$$(".card")[1]).toHaveClass("selected");
+  });
+});
