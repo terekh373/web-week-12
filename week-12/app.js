@@ -3,7 +3,7 @@ const API = "https://rickandmortyapi.com/api/character";
 const app = document.getElementById("app");
 
 const state = {
-  status: "ready",              // "loading" | "ready" | "error" | "empty"
+  status: "loading",            // "loading" | "ready" | "error" | "empty"
   characters: [],
   info: { next: null, prev: null, pages: 0 },
   query: "",

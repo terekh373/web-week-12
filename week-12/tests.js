@@ -89,3 +89,10 @@ describe("Нотатки", () => {
 //     expect(page.$(".loading")).not.toExist();
 //   });
 // });
+
+describe("Старт", () => {
+  it("до першої відповіді видно «Завантаження…», а не «Нічого не знайдено»", async (page) => {
+    expect(page.$(".loading")).toExist();
+    expect(page.$(".empty")).not.toExist();
+  });
+});
