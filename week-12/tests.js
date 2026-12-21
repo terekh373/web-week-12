@@ -288,3 +288,15 @@ describe("Доступність", () => {
     expect(page.$("#only-favorites").labels.length).toBe(1);
   });
 });
+
+describe("Нотатки: кому", () => {
+  it("нотатка зберігається для вибраної картки", async (page) => {
+    await page.waitReady();
+    const third = page.$$(".card")[2];
+    const id = third.dataset.id;
+    page.click(third);
+    page.type("#note-form [name=note]", "тест");
+    page.submit("#note-form");
+    expect(page.text(`.card[data-id="${id}"] .note`)).toBe("тест");
+  });
+});
