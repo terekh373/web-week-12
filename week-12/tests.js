@@ -281,3 +281,10 @@ describe("Лише обрані: вимкнути", () => {
     expect(page.$$(".card")).toHaveLength(20);
   });
 });
+
+describe("Доступність", () => {
+  it("чекбокс «лише обрані» має підпис", async (page) => {
+    await page.waitReady();
+    expect(page.$("#only-favorites").labels.length).toBe(1);
+  });
+});
