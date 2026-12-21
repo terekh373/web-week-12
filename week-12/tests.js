@@ -130,3 +130,12 @@ describe("Пейджер", () => {
     expect(page.requests.length - before).toBe(1);
   });
 });
+
+describe("Пагінація: порядок", () => {
+  it("перший запит після «Далі» — за сторінкою 2", async (page) => {
+    await page.waitReady();
+    const before = page.requests.length;
+    page.click("#next");
+    expect(page.requests[before]?.url).toMatch(/[?&]page=2(&|$)/);
+  });
+});
