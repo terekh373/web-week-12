@@ -158,3 +158,15 @@ describe("Номер сторінки", () => {
     expect(page.text("#page-info")).toBe("сторінка 1 з 42");
   });
 });
+
+describe("Пошук і сторінки", () => {
+  it("пошук після «Далі» починається з першої сторінки", async (page) => {
+    await page.waitReady();
+    page.click("#next");
+    await page.wait(800);
+    const before = page.requests.length;
+    page.type("#search", "rick");
+    page.submit("#search-form");
+    expect(page.requests[before]?.url).toMatch(/[?&]page=1(&|$)/);
+  });
+});

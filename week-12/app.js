@@ -156,7 +156,8 @@ async function loadRandom() {
 function onSubmit(e) {
   e.preventDefault();
   if (e.target.id === "search-form") {
-    state.query = new FormData(e.target).get("q");
+    state.query = new FormData(e.target).get("q").trim();
+    state.page = 1;
     load();
   }
   if (e.target.id === "note-form") {
