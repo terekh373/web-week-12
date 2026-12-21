@@ -262,3 +262,12 @@ describe("Обрані: збереження", () => {
     expect(JSON.parse(page.storage.get("favorites") || "[]")).toEqual([id]);
   });
 });
+
+describe("Лише обрані", () => {
+  it("показує тільки обрану картку", async (page) => {
+    await page.waitReady();
+    page.click(".card .fav");
+    page.check("#only-favorites", true);
+    expect(page.$$(".card")).toHaveLength(1);
+  });
+});
