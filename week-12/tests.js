@@ -197,3 +197,15 @@ describe("Картинки", () => {
     expect(page.win.getComputedStyle(page.$(".card img")).maxHeight).not.toBe("0px");
   });
 });
+
+describe("Безпека", () => {
+  it("ім'я з HTML показується як текст", async (page) => {
+    await page.waitReady();
+    page.mock(/name=xss/, { body: { info: { next: null, prev: null, pages: 1 }, results: [{ id: 1, name: "<b>Rick</b>", status: "Alive", species: "Human", image: "" }] } });
+    page.type("#search", "xss");
+    page.submit("#search-form");
+    await page.waitFor(() => page.$$(".card").length === 1);
+    expect(page.$(".card .name b")).not.toExist();
+    expect(page.text(".card .name")).toBe("<b>Rick</b>");
+  });
+});
